@@ -4,7 +4,7 @@
 
 ## Установка для Windows x64
 
-1. [Скачай SQL-Monsters-Setup-x64.exe](https://github.com/NikitaDombrovsky/SQL-Monsters/releases/download/v0.1.0/SQL-Monsters-Setup-x64.exe).
+1. [Скачай SQL-Monsters-Setup-x64.exe](https://github.com/NikitaDombrovsky/SQL-Monsters/releases/latest/download/SQL-Monsters-Setup-x64.exe).
 2. Запусти мастер установки. Оставь галочку «Создать ярлык на рабочем столе», если хочешь запускать игру с рабочего стола.
 3. Открой SQL Monsters с ярлыка или через «Пуск». Нажми «Играть» и создай профиль или выбери свой.
 

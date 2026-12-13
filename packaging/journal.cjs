@@ -17,12 +17,13 @@ for m in sorted(data('missions')+data('reviews'),key=lambda m:m['chapter']):
  assert attempt(db,k,m.get('answer') or data('answers')[k])[0]
 db.close()`,root,path.join(profileDir,'profiles')])
 ;(async()=>{
-const app=await _electron.launch({executablePath:path.join(appDir,'SQL Monsters.exe'),args:['--user-data-dir='+profileDir,'--disable-gpu'],timeout:30000})
+const app=await _electron.launch({executablePath:process.env.SQL_EXE||path.join(appDir,'SQL Monsters.exe'),args:['--user-data-dir='+profileDir,'--disable-gpu'],timeout:30000})
 try{
  const page=await app.firstWindow()
  page.setDefaultTimeout(10000)
  page.on('pageerror',err=>console.error(err))
  const button=name=>page.getByRole('button',{name,exact:true})
+ if(process.env.SQL_EXE) await page.getByText('Версия 0.1.1',{exact:true}).waitFor()
  await button('Играть').click()
  await page.locator('.profiles button').filter({hasText:'Test'}).click()
  await button('Взяться за поручение').click()
@@ -39,6 +40,14 @@ try{
   await journal.click()
   await page.locator('.editor .workshop tbody tr').nth(35).waitFor()
   assert.equal(await page.locator('.editor .workshop tbody tr').count(),36)
+  if(process.env.SQL_EXE){
+   await input.fill(draft+' ')
+   await input.fill(draft)
+   await button('Сдать запрос').click()
+   await button('Сдать запрос').isEnabled()
+   await page.locator('.editor .workshop tbody tr').nth(35).waitFor()
+   assert.equal(await journal.count(),1)
+  }
   await button('Закрыть таблицу').click()
   assert.equal(await input.inputValue(),draft)
   assert.equal(await journal.count(),1)

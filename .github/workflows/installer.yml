@@ -10,23 +10,27 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Fetch and verify student release
+      - run: npm install --no-save --ignore-scripts playwright-core@1.56.1
+      - name: Fetch previous installer
         env:
           GH_TOKEN: ${{ github.token }}
+        run: gh release download v0.1.0 -p SQL-Monsters-Setup-x64.exe -D previous
+      - name: Build portable
         run: |
-          gh release download v0.1.0 -p SQL-Monsters-Windows-x64.zip
-          if ((Get-FileHash SQL-Monsters-Windows-x64.zip).Hash -ne '4dba7848125abdef2637ee3a8a67781fd7d54a5555a30fbee7b68dfe51664392') { throw 'Unexpected release' }
-          Expand-Archive SQL-Monsters-Windows-x64.zip -DestinationPath portable
+          python packaging/build.py
+          if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
+          Move-Item SQL-Monsters-0.1.1-win-x64 portable-temp
+          New-Item -ItemType Directory portable
+          Move-Item portable-temp portable/SQL-Monsters-0.1.1-win-x64
       - name: Compile Russian setup
         run: |
           $compiler = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
           if (!(Test-Path $compiler)) { choco install innosetup -y --no-progress }
           & $compiler /Qp packaging\setup.iss
-      - name: Verify install and removal
+      - name: Upgrade, check M10 and uninstall
         run: ./packaging/test-install.ps1
-      - name: Publish verified installer
+      - name: Publish verified builds
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          Get-FileHash out\SQL-Monsters-Setup-x64.exe | Format-List
-          gh release upload v0.1.0 out/SQL-Monsters-Setup-x64.exe
+          gh release create v0.1.1 out/SQL-Monsters-Setup-x64.exe SQL-Monsters-Windows-x64.zip --target "${{ github.sha }}" --title "SQL Monsters 0.1.1" --notes "Обновление журнала наблюдений. Закрой игру и запусти SQL-Monsters-Setup-x64.exe поверх предыдущей установки. Для запуска без установки распакуй ZIP в новую папку. Проверь номер 0.1.1 на стартовом экране."

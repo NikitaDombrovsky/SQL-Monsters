@@ -9,7 +9,7 @@ function Invoke-Installer($Path) {
     $job = Start-Process -FilePath $Path -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -PassThru -Wait
     if ($job.ExitCode -ne 0) { throw "Installer exit code $($job.ExitCode)" }
 }
-Invoke-Installer $setup
+Invoke-Installer (Resolve-Path 'previous/SQL-Monsters-Setup-x64.exe').Path
 $shell = New-Object -ComObject WScript.Shell
 foreach ($link in @($desktop,$menu)) {
     if (!(Test-Path $link) -or $shell.CreateShortcut($link).TargetPath -ne $exe) { throw "Bad shortcut $link" }
@@ -23,6 +23,12 @@ if ($response.mission.id -ne 'M01') { throw 'Cannot create game profile' }
 $save = Join-Path $profiles 'InstallTest\state.sqlite'
 $hash = (Get-FileHash $save).Hash
 Invoke-Installer $setup
+foreach ($link in @($desktop,$menu)) {
+    if (!(Test-Path $link) -or $shell.CreateShortcut($link).TargetPath -ne $exe) { throw "Bad upgraded shortcut $link" }
+}
+$env:SQL_EXE = $shell.CreateShortcut($desktop).TargetPath
+node packaging/journal.cjs
+if ($LASTEXITCODE -ne 0) { throw 'Journal failed' }
 if ((Get-FileHash $save).Hash -ne $hash) { throw 'Reinstallation changed save' }
 Invoke-Installer (Join-Path $appDir 'unins000.exe')
 foreach ($item in @($desktop,$menu,$exe)) { if (Test-Path $item) { throw "Still installed $item" } }
