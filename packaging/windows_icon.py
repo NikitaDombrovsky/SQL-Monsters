@@ -7,7 +7,7 @@ SIZES = (16, 32, 48, 256)
 
 
 def artwork():
-    raw = (HERE.parent / 'assets/rosinka.ico').read_bytes()
+    raw = (HERE.parent / 'payload/resources/app/assets/rosinka.ico').read_bytes()
     images = {}
     for i in range(struct.unpack_from('<H', raw, 4)[0]):
         size, length, offset = struct.unpack_from('<B7xII', raw, 6 + 16*i)
