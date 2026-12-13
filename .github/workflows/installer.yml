@@ -1,0 +1,32 @@
+name: Windows setup
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  setup:
+    runs-on: windows-2022
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch and verify student release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v0.1.0 -p SQL-Monsters-Windows-x64.zip
+          if ((Get-FileHash SQL-Monsters-Windows-x64.zip).Hash -ne '4dba7848125abdef2637ee3a8a67781fd7d54a5555a30fbee7b68dfe51664392') { throw 'Unexpected release' }
+          Expand-Archive SQL-Monsters-Windows-x64.zip -DestinationPath portable
+      - name: Compile Russian setup
+        run: |
+          $compiler = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
+          if (!(Test-Path $compiler)) { choco install innosetup -y --no-progress }
+          & $compiler /Qp packaging\setup.iss
+      - name: Verify install and removal
+        run: ./packaging/test-install.ps1
+      - name: Publish verified installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          Get-FileHash out\SQL-Monsters-Setup-x64.exe | Format-List
+          gh release upload v0.1.0 out/SQL-Monsters-Setup-x64.exe
