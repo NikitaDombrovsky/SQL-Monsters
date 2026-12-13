@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15",
+    "M16",
+    "M17",
+    "M18",
+    "M19",
+    "M20",
+    "M21",
+    "M22",
+    "M23",
+    "M24",
+    "M25",
+    "M26",
+    "M27",
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "M01": {
+      "type": "string",
+      "minLength": 1
+    },
+    "M02": {
+      "type": "string",
+      "minLength": 1
+    },
+    "M03": {
+      "type": "string",
+      "minLength": 1
+    },
+    "M04": {
+      "type": "string",
+      "minLength": 1
+    },
+    "M05": {
+      "type": "string",
+      "minLength": 1
+    },
+    "M06": {
+      "type": "string",
+      "minLength": 1
+    },
+    "M07": {
+      "type": "string",
+      "minLength": 1
+    },
+    "M08": {
+      "type": "string",
+      "minLength": 1
+    },
+    "M09": {
+      "type": "string",
+      "minLength": 1
+    },
+    "M10": {
+      "type": "string",
+      "minLength": 1
+    },
+    "M11": {
+      "type": "string",
+      "minLength": 1
+    },
+    "M12": {
+      "type": "string",
+      "minLength": 1
+    },
+    "M13": {
+      "type": "string",
+      "minLength": 1
+    },
+    "M14": {
+      "type": "string",
+      "minLength": 1
+    },
+    "M15": {
+      "type": "string",
+      "minLength": 1
+    },
+    "M16": {
+      "type": "string",
+      "minLength": 1
+    },
+    "M17": {
+      "type": "string",
+      "minLength": 1
+    },
+    "M18": {
+      "type": "string",
+      "minLength": 1
+    },
+    "M19": {
+      "type": "string",
+      "minLength": 1
+    },
+    "M20": {
+      "type": "string",
+      "minLength": 1
+    },
+    "M21": {
+      "type": "string",
+      "minLength": 1
+    },
+    "M22": {
+      "type": "string",
+      "minLength": 1
+    },
+    "M23": {
+      "type": "string",
+      "minLength": 1
+    },
+    "M24": {
+      "type": "string",
+      "minLength": 1
+    },
+    "M25": {
+      "type": "string",
+      "minLength": 1
+    },
+    "M26": {
+      "type": "string",
+      "minLength": 1
+    },
+    "M27": {
+      "type": "string",
+      "minLength": 1
+    },
+    "C01": {
+      "type": "string",
+      "minLength": 1
+    },
+    "C02": {
+      "type": "string",
+      "minLength": 1
+    },
+    "C03": {
+      "type": "string",
+      "minLength": 1
+    },
+    "C04": {
+      "type": "string",
+      "minLength": 1
+    },
+    "C05": {
+      "type": "string",
+      "minLength": 1
+    },
+    "C06": {
+      "type": "string",
+      "minLength": 1
+    },
+    "C07": {
+      "type": "string",
+      "minLength": 1
+    },
+    "C08": {
+      "type": "string",
+      "minLength": 1
+    },
+    "C09": {
+      "type": "string",
+      "minLength": 1
+    },
+    "C10": {
+      "type": "string",
+      "minLength": 1
+    },
+    "C11": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

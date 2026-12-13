@@ -1,0 +1,31 @@
+{
+  "id": "M34",
+  "chapter": 4,
+  "requires": "M33",
+  "title": "След в тени",
+  "brief": "Разведчик заметил необычный след. Верни пары monster_id, ability_id для всех личных способностей, которых нет у вида питомца.",
+  "hint": "Проверь отсутствие пары в species_abilities через NOT EXISTS.",
+  "after": "Разведчик находит потайную лестницу в маяк.",
+  "mode": "result_set",
+  "answer": "SELECT ma.monster_id,ma.ability_id FROM monster_abilities ma JOIN monsters m ON m.id=ma.monster_id WHERE NOT EXISTS(SELECT 1 FROM species_abilities sa WHERE sa.species_id=m.species_id AND sa.ability_id=ma.ability_id)",
+  "lesson": {
+    "title": "Чем детёныш отличается от своего вида?",
+    "text": "Как найти то, чего нет? Сначала посмотри на виды в питомнике. Затем запусти пример с NOT EXISTS. Для каждого вида s внутренний SELECT ищет хотя бы одного питомца этого вида. Если нашёл, вид выбывает. Если нет, вид остаётся. Число 1 внутри означает, что важен сам факт совпадения. В поручении проверяй сразу два поля через AND — вид и дар.",
+    "example": "SELECT s.id, s.name\nFROM species s\nWHERE NOT EXISTS (\n  SELECT 1 FROM monsters m\n  WHERE m.species_id = s.id\n)",
+    "tables": [
+      "monsters",
+      "monster_abilities",
+      "species_abilities"
+    ],
+    "steps": [
+      {
+        "title": "1. Виды в питомнике",
+        "sql": "SELECT DISTINCT species_id FROM monsters"
+      },
+      {
+        "title": "2. Проверка одного вида",
+        "sql": "SELECT 1 FROM monsters WHERE species_id = 1"
+      }
+    ]
+  }
+}

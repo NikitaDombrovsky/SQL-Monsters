@@ -1,0 +1,356 @@
+{
+  "type": "object",
+  "required": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15",
+    "M16",
+    "M17",
+    "M18",
+    "M19",
+    "M20",
+    "M21",
+    "M22",
+    "M23",
+    "M24",
+    "M25",
+    "M26",
+    "M27"
+  ],
+  "properties": {
+    "M01": {
+      "$ref": "#/$defs/lesson"
+    },
+    "M02": {
+      "$ref": "#/$defs/lesson"
+    },
+    "M03": {
+      "$ref": "#/$defs/lesson"
+    },
+    "M04": {
+      "$ref": "#/$defs/lesson"
+    },
+    "M05": {
+      "$ref": "#/$defs/lesson"
+    },
+    "M06": {
+      "$ref": "#/$defs/lesson"
+    },
+    "M07": {
+      "$ref": "#/$defs/lesson"
+    },
+    "M08": {
+      "$ref": "#/$defs/lesson"
+    },
+    "M09": {
+      "$ref": "#/$defs/lesson"
+    },
+    "M10": {
+      "$ref": "#/$defs/lesson"
+    },
+    "M11": {
+      "$ref": "#/$defs/lesson"
+    },
+    "M12": {
+      "$ref": "#/$defs/lesson"
+    },
+    "M13": {
+      "$ref": "#/$defs/lesson"
+    },
+    "M14": {
+      "$ref": "#/$defs/lesson"
+    },
+    "M15": {
+      "$ref": "#/$defs/lesson"
+    },
+    "M16": {
+      "$ref": "#/$defs/lesson"
+    },
+    "M17": {
+      "$ref": "#/$defs/lesson"
+    },
+    "M18": {
+      "$ref": "#/$defs/lesson"
+    },
+    "M19": {
+      "$ref": "#/$defs/lesson"
+    },
+    "M20": {
+      "$ref": "#/$defs/lesson"
+    },
+    "M21": {
+      "$ref": "#/$defs/lesson"
+    },
+    "M22": {
+      "$ref": "#/$defs/lesson"
+    },
+    "M23": {
+      "$ref": "#/$defs/lesson"
+    },
+    "M24": {
+      "$ref": "#/$defs/lesson"
+    },
+    "M25": {
+      "$ref": "#/$defs/lesson"
+    },
+    "M26": {
+      "$ref": "#/$defs/lesson"
+    },
+    "M27": {
+      "$ref": "#/$defs/lesson"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "lesson": {
+      "type": "object",
+      "required": [
+        "title",
+        "body",
+        "caption",
+        "exercise",
+        "dialogue"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        },
+        "starterFrom": {
+          "type": "string"
+        },
+        "highlight": {
+          "type": "string"
+        },
+        "exercise": {
+          "type": "object",
+          "required": [
+            "starter",
+            "answer"
+          ],
+          "properties": {
+            "starter": {
+              "type": "string"
+            },
+            "answer": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "dialogue": {
+          "type": "object",
+          "required": [],
+          "properties": {
+            "theory": {
+              "type": "string"
+            },
+            "practice": {
+              "type": "string"
+            },
+            "hint": {
+              "type": "string"
+            },
+            "preview": {
+              "type": "string"
+            },
+            "success": {
+              "type": "string"
+            },
+            "retry": {
+              "type": "string"
+            },
+            "error": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "highlights": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [],
+            "properties": {
+              "image": {
+                "type": "string"
+              },
+              "caption": {
+                "type": "string"
+              },
+              "headers": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "encounter": {
+          "type": "object",
+          "required": [
+            "title",
+            "brief",
+            "type",
+            "health",
+            "attack",
+            "defense",
+            "speed"
+          ],
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "brief": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "health": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "attack": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "defense": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "speed": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "journal": {
+          "type": "string"
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "text",
+              "sql"
+            ],
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "sql": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "page": {
+          "type": "object",
+          "required": [
+            "title",
+            "examples"
+          ],
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "examples": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "text",
+                  "sql"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "sql": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "checkpoint": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "body": {
+              "type": "string"
+            },
+            "caption": {
+              "type": "string"
+            },
+            "exercise": {
+              "type": "object",
+              "required": [
+                "starter",
+                "answer"
+              ],
+              "properties": {
+                "starter": {
+                  "type": "string"
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "title",
+            "body",
+            "caption",
+            "exercise"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

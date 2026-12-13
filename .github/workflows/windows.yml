@@ -1,0 +1,17 @@
+name: Windows student release
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 packaging/build.py
+      - name: Attach the verified Windows package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload v0.1.0 SQL-Monsters-Windows-x64.zip

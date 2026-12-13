@@ -1,0 +1,27 @@
+{
+  "id": "M32",
+  "chapter": 4,
+  "requires": "M31",
+  "title": "Запись в инкубатор",
+  "brief": "Смотритель ждёт заявку на огненного детёныша с Теневым шагом. Отправь одну строку из трёх чисел: id огненного питомца без этого дара, id другого питомца с Теневым шагом и id самого дара. В бестиарии найди shade и посмотри, кто в твоём отряде им владеет.",
+  "hint": "Если все три номера уже известны, их можно перечислить через запятую после SELECT. Сначала носитель, потом донор, последним — дар.",
+  "after": "Под скорлупой вспыхивает огонёк и тут же прячется в тени.",
+  "mode": "breed",
+  "answer": "SELECT m.id,d.monster_id,a.id FROM monster_catalog m JOIN abilities a ON a.code='shade' JOIN monster_abilities d ON d.ability_id=a.id WHERE m.type='Огонь' AND NOT EXISTS(SELECT 1 FROM monster_abilities x WHERE x.monster_id=m.id AND x.ability_id=a.id) ORDER BY m.id,d.monster_id LIMIT 1",
+  "lesson": {
+    "title": "Чей огонь и чья тень?",
+    "text": "В первом списке найди огненного питомца, у которого ни в одной строке нет shade. Запомни его id. В бестиарии найди другого питомца с Теневым шагом и номер дара. Три известных числа можно отправить без FROM. Попробуй SELECT 10, 20, 30 и замени учебные числа своими. Порядок — носитель, донор, дар.",
+    "example": "SELECT m.id, m.nickname, a.code\nFROM monster_catalog AS m\nLEFT JOIN monster_abilities AS ma ON ma.monster_id = m.id\nLEFT JOIN abilities AS a ON a.id = ma.ability_id\nWHERE m.type = 'Огонь'\nORDER BY m.id, a.code",
+    "tables": [
+      "monster_catalog",
+      "monster_abilities",
+      "abilities"
+    ],
+    "steps": [
+      {
+        "title": "Форма заявки",
+        "sql": "SELECT 10, 20, 30"
+      }
+    ]
+  }
+}

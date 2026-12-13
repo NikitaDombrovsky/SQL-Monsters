@@ -1,0 +1,33 @@
+{
+  "id": "M36",
+  "chapter": 4,
+  "requires": "M35",
+  "title": "Последний маяк",
+  "brief": "Отправь команду экспедиции 36 одним столбцом разных monster_id. Нужны три лавохода, один водолаз и один носитель Теневого шага. Детёныш из инкубатора должен идти с отрядом. Один участник может совмещать роли.",
+  "hint": "Объедини носителей трёх способностей. Проверь присутствие child_id из breeding_records.",
+  "after": "Маяк зажигается. В журнале остаётся маршрут, по которому следующий караван пройдёт без проводника.",
+  "mode": "team",
+  "answer": "SELECT DISTINCT monster_id FROM monster_abilities WHERE ability_id IN (1,2,5)",
+  "expedition": 36,
+  "lesson": {
+    "title": "Один питомец, несколько умений",
+    "text": "Участник может выполнять несколько ролей. IN проверяет, есть ли номер в списке. Например, IN (1, 2) заменяет два сравнения через OR. Посмотри, как DISTINCT убирает повторы номера питомца. Уточни номера нужных даров в бестиарии и проверь, что детёныш в отряде.",
+    "example": "SELECT DISTINCT monster_id FROM monster_abilities WHERE ability_id IN (1, 2)",
+    "tables": [
+      "monster_abilities",
+      "abilities",
+      "breeding_records",
+      "expedition_requirements"
+    ],
+    "steps": [
+      {
+        "title": "Детёныш",
+        "sql": "SELECT child_id FROM breeding_records"
+      },
+      {
+        "title": "С повторами",
+        "sql": "SELECT monster_id FROM monster_abilities WHERE ability_id IN (1, 2)"
+      }
+    ]
+  }
+}

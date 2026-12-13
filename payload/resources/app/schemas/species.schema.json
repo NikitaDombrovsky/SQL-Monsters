@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "name",
+      "type",
+      "rarity",
+      "health",
+      "attack",
+      "defense",
+      "speed",
+      "portrait"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "integer"
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "rarity": {
+        "type": "string",
+        "minLength": 1
+      },
+      "health": {
+        "type": "integer"
+      },
+      "attack": {
+        "type": "integer"
+      },
+      "defense": {
+        "type": "integer"
+      },
+      "speed": {
+        "type": "integer"
+      },
+      "portrait": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "minItems": 36,
+  "maxItems": 36
+}

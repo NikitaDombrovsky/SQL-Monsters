@@ -1,0 +1,26 @@
+{
+  "id": "M33",
+  "chapter": 4,
+  "requires": "M32",
+  "title": "Две подписи",
+  "brief": "Смотритель просит вписать в журнал клички детёныша, носителя и донора для каждой записи скрещивания. Сохрани этот порядок столбцов.",
+  "hint": "Присоедини monsters трижды под разными именами.",
+  "after": "Родословная получает печать смотрителя.",
+  "mode": "result_set",
+  "answer": "SELECT c.nickname,p.nickname,d.nickname FROM breeding_records b JOIN monsters c ON c.id=b.child_id JOIN monsters p ON p.id=b.carrier_id JOIN monsters d ON d.id=b.donor_id",
+  "lesson": {
+    "title": "Три имени одной семьи",
+    "text": "Клички детёныша, носителя и донора лежат в одной таблице. Можно подключить её несколько раз. Буква c обозначает детёныша, p — носителя. Сравни два запроса и добавь ещё один JOIN для донора под именем d.",
+    "example": "SELECT c.nickname, p.nickname\nFROM breeding_records b\nJOIN monsters c ON c.id = b.child_id\nJOIN monsters p ON p.id = b.carrier_id",
+    "tables": [
+      "breeding_records",
+      "monsters"
+    ],
+    "steps": [
+      {
+        "title": "Только детёныш",
+        "sql": "SELECT b.child_id, c.nickname FROM breeding_records b JOIN monsters c ON c.id = b.child_id"
+      }
+    ]
+  }
+}

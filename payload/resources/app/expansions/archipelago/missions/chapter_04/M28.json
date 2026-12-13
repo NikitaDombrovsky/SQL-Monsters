@@ -1,0 +1,19 @@
+{
+  "id": "M28",
+  "chapter": 4,
+  "requires": "M27",
+  "title": "Знаки на буях",
+  "brief": "После шторма с буёв сорвало таблички. Верни code и name всех способностей, чтобы смотритель восстановил легенду карты.",
+  "hint": "Сверь два поля в abilities.",
+  "after": "Смотритель помечает на карте проход между буями.",
+  "mode": "result_set",
+  "answer": "SELECT code,name FROM abilities",
+  "lesson": {
+    "title": "Легенда карты",
+    "text": "У каждой способности есть короткий код для SQL и название для путевого журнала. Например, код dive обозначает Водолаза.",
+    "example": "SELECT id, name FROM abilities WHERE code = 'dive'",
+    "tables": [
+      "abilities"
+    ]
+  }
+}

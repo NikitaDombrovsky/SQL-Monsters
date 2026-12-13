@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "profile",
+    "badProfile",
+    "status",
+    "menu",
+    "query",
+    "badSql",
+    "fighter",
+    "trained",
+    "trainFailed",
+    "hatched",
+    "report",
+    "unknown",
+    "campaign",
+    "catalog",
+    "collection",
+    "battle",
+    "teacher",
+    "submit",
+    "preview",
+    "retry",
+    "hint",
+    "settings",
+    "close",
+    "save",
+    "chapter1",
+    "chapter2",
+    "chapter3"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "profile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "badProfile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "menu": {
+      "type": "string",
+      "minLength": 1
+    },
+    "query": {
+      "type": "string",
+      "minLength": 1
+    },
+    "badSql": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fighter": {
+      "type": "string",
+      "minLength": 1
+    },
+    "trained": {
+      "type": "string",
+      "minLength": 1
+    },
+    "trainFailed": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hatched": {
+      "type": "string",
+      "minLength": 1
+    },
+    "report": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unknown": {
+      "type": "string",
+      "minLength": 1
+    },
+    "campaign": {
+      "type": "string",
+      "minLength": 1
+    },
+    "catalog": {
+      "type": "string",
+      "minLength": 1
+    },
+    "collection": {
+      "type": "string",
+      "minLength": 1
+    },
+    "battle": {
+      "type": "string",
+      "minLength": 1
+    },
+    "teacher": {
+      "type": "string",
+      "minLength": 1
+    },
+    "submit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "preview": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retry": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hint": {
+      "type": "string",
+      "minLength": 1
+    },
+    "settings": {
+      "type": "string",
+      "minLength": 1
+    },
+    "close": {
+      "type": "string",
+      "minLength": 1
+    },
+    "save": {
+      "type": "string",
+      "minLength": 1
+    },
+    "chapter1": {
+      "type": "string",
+      "minLength": 1
+    },
+    "chapter2": {
+      "type": "string",
+      "minLength": 1
+    },
+    "chapter3": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

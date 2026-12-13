@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "coins",
+    "bossCoins",
+    "xp",
+    "bossXp",
+    "levelXp",
+    "trainingCost",
+    "trainingAttack",
+    "advantage",
+    "disadvantage",
+    "defenseFactor",
+    "cycle",
+    "bossHealth",
+    "bossAttack",
+    "bossDefense",
+    "bossSpeed"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "coins": {
+      "type": "integer",
+      "exclusiveMinimum": 0
+    },
+    "bossCoins": {
+      "type": "integer",
+      "exclusiveMinimum": 0
+    },
+    "xp": {
+      "type": "integer",
+      "exclusiveMinimum": 0
+    },
+    "bossXp": {
+      "type": "integer",
+      "exclusiveMinimum": 0
+    },
+    "levelXp": {
+      "type": "integer",
+      "exclusiveMinimum": 0
+    },
+    "trainingCost": {
+      "type": "integer",
+      "exclusiveMinimum": 0
+    },
+    "trainingAttack": {
+      "type": "integer",
+      "exclusiveMinimum": 0
+    },
+    "advantage": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "disadvantage": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "defenseFactor": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "cycle": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "uniqueItems": true
+    },
+    "bossHealth": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "bossAttack": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "bossDefense": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "bossSpeed": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "minItems": 3,
+      "maxItems": 3
+    }
+  }
+}

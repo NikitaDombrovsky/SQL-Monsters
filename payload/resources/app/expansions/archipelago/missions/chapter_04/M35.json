@@ -1,0 +1,20 @@
+{
+  "id": "M35",
+  "chapter": 4,
+  "requires": "M34",
+  "title": "Три линзы",
+  "brief": "На пульте маяка три гнезда. Верни коды способностей и требуемое число их носителей для экспедиции 36.",
+  "hint": "Соедини expedition_requirements с abilities.",
+  "after": "Водолаз закрепляет первую линзу под причалом.",
+  "mode": "result_set",
+  "answer": "SELECT a.code,r.min_members FROM expedition_requirements r JOIN abilities a ON a.id=r.ability_id WHERE r.expedition_id=36",
+  "lesson": {
+    "title": "Как прочитать заявку маяка?",
+    "text": "В expedition_requirements одна строка соответствует одной нужной способности. min_members показывает, сколько её носителей ждут в экспедиции.",
+    "example": "SELECT expedition_id, min_members FROM expedition_requirements LIMIT 3",
+    "tables": [
+      "expedition_requirements",
+      "abilities"
+    ]
+  }
+}

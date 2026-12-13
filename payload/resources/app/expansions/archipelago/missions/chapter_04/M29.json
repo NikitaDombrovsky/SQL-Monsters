@@ -1,0 +1,31 @@
+{
+  "id": "M29",
+  "chapter": 4,
+  "requires": "M28",
+  "title": "Пепельная коса",
+  "brief": "На отливе из воды проступает горячий базальт. Верни названия видов с Лавоступом (код lava).",
+  "hint": "Свяжи species с abilities через species_abilities.",
+  "after": "На песке появляются первые безопасные следы.",
+  "mode": "result_set",
+  "answer": "SELECT s.name FROM species s JOIN species_abilities sa ON sa.species_id=s.id JOIN abilities a ON a.id=sa.ability_id WHERE a.code='lava'",
+  "lesson": {
+    "title": "Какие виды умеют ходить по лаве?",
+    "text": "У вида может быть несколько даров. Одна строка species_abilities хранит одну пару номеров. Попробуй три запроса по очереди. Сначала найди пары, затем имя вида, затем название дара. Чтобы оставить только один дар, добавь WHERE по его коду.",
+    "example": "SELECT s.name, a.name\nFROM species s\nJOIN species_abilities sa ON sa.species_id = s.id\nJOIN abilities a ON a.id = sa.ability_id\nWHERE a.code = 'dive'",
+    "tables": [
+      "species",
+      "species_abilities",
+      "abilities"
+    ],
+    "steps": [
+      {
+        "title": "1. Номера",
+        "sql": "SELECT species_id, ability_id FROM species_abilities"
+      },
+      {
+        "title": "2. Виды",
+        "sql": "SELECT s.name, sa.ability_id FROM species s JOIN species_abilities sa ON sa.species_id = s.id"
+      }
+    ]
+  }
+}

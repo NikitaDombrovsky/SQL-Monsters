@@ -1,0 +1,21 @@
+{
+  "id": "M31",
+  "chapter": 4,
+  "requires": "M30",
+  "title": "Караван по лаве",
+  "brief": "Проведи экспедицию 28. Верни одним столбцом номера как минимум трёх разных питомцев с Лавоступом. Каждый должен уметь ходить по лаве.",
+  "hint": "Ищи носителей ability_id=1 в monster_abilities.",
+  "after": "Караван доносит инкубатор до каменной башни.",
+  "mode": "team",
+  "answer": "SELECT monster_id FROM monster_abilities WHERE ability_id=1",
+  "expedition": 28,
+  "lesson": {
+    "title": "Кого пустить на базальт?",
+    "text": "У вида есть врождённые дары, а в monster_abilities записаны умения конкретного бойца. Для каравана нужны номера самих питомцев.",
+    "example": "SELECT monster_id, ability_id FROM monster_abilities LIMIT 5",
+    "tables": [
+      "monster_abilities",
+      "abilities"
+    ]
+  }
+}

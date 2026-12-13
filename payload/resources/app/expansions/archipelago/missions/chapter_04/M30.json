@@ -1,0 +1,20 @@
+{
+  "id": "M30",
+  "chapter": 4,
+  "requires": "M29",
+  "title": "Перепись у переправы",
+  "brief": "Паромщик считает ходоков. Верни номер каждой способности и число живых носителей, включая нули.",
+  "hint": "Начни с abilities и посчитай непустые monster_id после LEFT JOIN.",
+  "after": "Паромщик выделяет три места на носу.",
+  "mode": "result_set",
+  "answer": "SELECT a.id,count(ma.monster_id) FROM abilities a LEFT JOIN monster_abilities ma ON ma.ability_id=a.id GROUP BY a.id",
+  "lesson": {
+    "title": "Кого ещё не встретил паромщик?",
+    "text": "В справочнике есть и редкие дары. LEFT JOIN оставит способность в списке, даже когда носителей нет. COUNT по номеру носителя даст для неё ноль.",
+    "example": "SELECT ability_id, COUNT(monster_id) FROM monster_abilities GROUP BY ability_id",
+    "tables": [
+      "abilities",
+      "monster_abilities"
+    ]
+  }
+}

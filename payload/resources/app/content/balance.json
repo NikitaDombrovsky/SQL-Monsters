@@ -1,0 +1,38 @@
+{
+  "coins": 4,
+  "bossCoins": 10,
+  "xp": 25,
+  "bossXp": 50,
+  "levelXp": 100,
+  "trainingCost": 4,
+  "trainingAttack": 5,
+  "advantage": 1.5,
+  "disadvantage": 0.75,
+  "defenseFactor": 0.5,
+  "cycle": [
+    "Вода",
+    "Огонь",
+    "Лес",
+    "Камень"
+  ],
+  "bossHealth": [
+    22,
+    32,
+    42
+  ],
+  "bossAttack": [
+    5,
+    7,
+    9
+  ],
+  "bossDefense": [
+    3,
+    4,
+    5
+  ],
+  "bossSpeed": [
+    4,
+    5,
+    6
+  ]
+}
