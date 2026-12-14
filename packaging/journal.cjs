@@ -23,7 +23,7 @@ try{
  page.setDefaultTimeout(10000)
  page.on('pageerror',err=>console.error(err))
  const button=name=>page.getByRole('button',{name,exact:true})
- if(process.env.SQL_EXE) await page.getByText('Версия 0.1.2',{exact:true}).waitFor()
+ if(process.env.SQL_EXE) await page.getByText('Версия 0.1.3',{exact:true}).waitFor()
  await button('Играть').click()
  await page.locator('.profiles button').filter({hasText:'Test'}).click()
  await button('Взяться за поручение').click()

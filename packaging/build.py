@@ -3,7 +3,7 @@ import shutil,hashlib,subprocess
 from zipfile import ZipFile,ZIP_DEFLATED
 from windows_icon import install_icon
 
-folder=Path('SQL-Monsters-0.1.2-win-x64')
+folder=Path('SQL-Monsters-0.1.3-win-x64')
 def install(url,digest,dest):
     archive=Path('runtime.zip')
     subprocess.run(['curl','-fsSL','--retry','3','-o',str(archive),url],check=True)

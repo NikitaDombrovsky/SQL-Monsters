@@ -1,7 +1,7 @@
 [Setup]
 AppId={{BFB35660-5CAE-4684-A623-CDB214E14ACD}
 AppName=SQL Monsters
-AppVersion=0.1.2
+AppVersion=0.1.3
 DefaultDirName={localappdata}\Programs\SQL Monsters
 DefaultGroupName=SQL Monsters
 DisableProgramGroupPage=yes
@@ -27,7 +27,7 @@ Name: "ru"; MessagesFile: "compiler:Languages\Russian.isl"
 Name: "desktopicon"; Description: "Создать ярлык на рабочем столе"; GroupDescription: "Ярлыки"
 
 [Files]
-Source: "..\portable\SQL-Monsters-0.1.2-win-x64\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\portable\SQL-Monsters-0.1.3-win-x64\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{userprograms}\SQL Monsters"; Filename: "{app}\SQL Monsters.exe"; WorkingDir: "{app}"
