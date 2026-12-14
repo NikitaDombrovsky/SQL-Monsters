@@ -23,7 +23,7 @@ try{
  page.setDefaultTimeout(10000)
  page.on('pageerror',err=>console.error(err))
  const button=name=>page.getByRole('button',{name,exact:true})
- if(process.env.SQL_EXE) await page.getByText('Версия 0.1.1',{exact:true}).waitFor()
+ if(process.env.SQL_EXE) await page.getByText('Версия 0.1.2',{exact:true}).waitFor()
  await button('Играть').click()
  await page.locator('.profiles button').filter({hasText:'Test'}).click()
  await button('Взяться за поручение').click()
@@ -48,7 +48,8 @@ try{
    await page.locator('.editor .workshop tbody tr').nth(35).waitFor()
    assert.equal(await journal.count(),1)
   }
-  await button('Закрыть таблицу').click()
+  await journal.click()
+  await page.locator('.editor .workshop tbody').waitFor({state:'detached'})
   assert.equal(await input.inputValue(),draft)
   assert.equal(await journal.count(),1)
  }

@@ -4,6 +4,7 @@ contextBridge.exposeInMainWorld('expedition',{
   demonstrate: (mission,variant,run) => call('demonstrate',null,mission,{variant,run}),
   rescue: (...args) => call('rescue',...args),
   catalogue: (...args) => call('catalogue',...args),
+  reference: (...args) => call('reference',...args),
   craft: (...args) => call('craft',...args),
   use_tool: (...args) => call('use_tool',...args),
   contracts: profile => call('contracts',profile),

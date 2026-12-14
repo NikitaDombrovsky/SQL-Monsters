@@ -184,6 +184,12 @@ def handle(folder, request):
         world=db
         if replay and writing:
             world=stack.enter_context(mutation.replay_world(db,folder/profile,missions,current))
+        if action == 'reference':
+            table = request.get('sql')
+            if not current or request.get('mission') != current['id'] or table not in ('observations','expedition_team','species','regions','expeditions'):
+                raise ValueError('Таблица недоступна.')
+            columns, rows = engine.query_table(world, 'SELECT * FROM '+table, 'read')
+            return dict(columns=columns, rows=rows)
         if action in ('preview', 'submit', 'exercise'):
             if not current or request.get('mission') != current['id']:
                 raise ValueError('Открой следующее поручение.')

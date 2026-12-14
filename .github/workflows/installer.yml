@@ -14,14 +14,14 @@ jobs:
       - name: Fetch previous installer
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release download v0.1.0 -p SQL-Monsters-Setup-x64.exe -D previous
+        run: gh release download v0.1.1 -p SQL-Monsters-Setup-x64.exe -D previous
       - name: Build portable
         run: |
           python packaging/build.py
           if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
-          Move-Item SQL-Monsters-0.1.1-win-x64 portable-temp
+          Move-Item SQL-Monsters-0.1.2-win-x64 portable-temp
           New-Item -ItemType Directory portable
-          Move-Item portable-temp portable/SQL-Monsters-0.1.1-win-x64
+          Move-Item portable-temp portable/SQL-Monsters-0.1.2-win-x64
       - name: Compile Russian setup
         run: |
           $compiler = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
@@ -33,4 +33,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v0.1.1 out/SQL-Monsters-Setup-x64.exe SQL-Monsters-Windows-x64.zip --target "${{ github.sha }}" --title "SQL Monsters 0.1.1" --notes "Обновление журнала наблюдений. Закрой игру и запусти SQL-Monsters-Setup-x64.exe поверх предыдущей установки. Для запуска без установки распакуй ZIP в новую папку. Проверь номер 0.1.1 на стартовом экране."
+          gh release create v0.1.2 out/SQL-Monsters-Setup-x64.exe SQL-Monsters-Windows-x64.zip --target "${{ github.sha }}" --title "SQL Monsters 0.1.2" --notes "Общая панель таблиц, письмо рядом с теорией и навигация в практиках. Закрой игру и запусти SQL-Monsters-Setup-x64.exe поверх предыдущей установки. Для запуска без установки распакуй ZIP в новую папку. Проверь номер 0.1.2 на стартовом экране."
